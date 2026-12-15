@@ -1,0 +1,59 @@
+# HelixCore config. Every game number lives here, not in code.
+# Change it, then run /helixcore reload. A bad value is refused and the old settings stay.
+# Values marked (undecided) are placeholders until Kai decides.
+
+timezone: Asia/Kuala_Lumpur
+
+season:
+  # Local time (timezone above) when the season starts. Test season: 15 Dec, 14 days. Live: 28 days.
+  start: "2026-12-15T00:00"
+  length-days: 14
+  # Winner is whoever holds the most land at 24:00 on the last day.
+
+clans:
+  # Placeholders (Tower, Well, Gate). Ids are used in the database, so do not change them mid-season.
+  list:
+    - { id: tower, name: Tower, color: "#9b59b6" }   # purple
+    - { id: well,  name: Well,  color: "#3498db" }   # blue
+    - { id: gate,  name: Gate,  color: "#f1c40f" }   # gold
+  # Max members per clan until every clan has this many, then cap-max applies.
+  cap-until-all-full: 4
+  cap-max: 8
+  # Distance between clan centres (triangle). Test 160, live 220.
+  centre-distance: 160
+
+barrier:
+  start-radius: 24        # blocks; the Barrier never gets smaller than this
+  area-per-shard: 100     # blocks squared added per shard of Core health
+
+raids:
+  window-start: "20:00"
+  window-end: "23:00"
+  cost-shards: 30                 # paid when the raid starts, destroyed
+  answer-minutes: 15              # defender must start the duel within this
+  unanswered-area-loss: 0.083333  # fraction of area lost if nobody answers (1/12)
+  max-per-target-per-night: 1
+  max-per-target-at-once: 1
+
+duel:
+  max-per-side: 3
+  core-hp: 240
+  respawn-seconds: 40
+  duration-seconds: 120
+  max-area-loss: 0.166667         # fraction of area lost on a full Core break (1/6)
+  hit-interval-seconds: 0.5       # one hit counts per this many seconds
+  damage:
+    sword: 1.0
+    shield: 0.5
+    bow: 0.25
+
+death:
+  # Outside a Barrier: lose all carried shards and this much money. No loss inside a Barrier or in duels.
+  money-lost: 0                   # (undecided) a fixed small amount
+  killer-max-shards: 1            # the killer gets at most this many of the lost shards
+
+decay:
+  offline-hours: 48               # no login in the whole clan for this long, then health drops
+  # (undecided) speed: health lost per hour at first, and how much faster it gets each further hour.
+  base-loss-percent-per-hour: 0.5
+  extra-loss-percent-per-hour-squared: 0.0

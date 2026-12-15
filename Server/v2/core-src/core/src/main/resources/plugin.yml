@@ -1,0 +1,13 @@
+name: HelixCore
+version: 0.2.0
+main: net.helixmc.core.HelixCore
+api-version: "26.3"
+commands:
+  helixcore:
+    description: HelixCore admin commands
+    usage: /<command> reload
+    permission: helixcore.admin
+permissions:
+  helixcore.admin:
+    description: Use HelixCore admin commands
+    default: op

@@ -1,0 +1,12 @@
+# This folder also holds the live server, worlds and videos.
+# Ignore everything, then allow only the plugin source.
+*
+!*/
+!/.gitignore
+!/README.md
+!/Server/v2/core-src/**
+!/Server/plugin-src/helixspawn/*.java
+
+/Server/v2/core-src/**/build/
+/Server/v2/core-src/**/.gradle/
+/Server/v2/core-src/SEAMS.md
